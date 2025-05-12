@@ -6,7 +6,7 @@ This guide explains how to use **Attribute Keys** in Foundry Virtual Tabletop (F
 
 ## 🔑 What Are Attribute Keys?
 
-Attribute Keys are paths that point to data on an actor or item in Foundry VTT. They are used in Active Effects to modify values such as HP, AC, abilities, saves, skills, and more.
+Attribute Keys are paths that point to data on an actor or item in Foundry VTT. They are used in Active Effects to modify values such as HP, MP, senses, talents, resistances, DCs, and more.
 
 **Example attribute keys:**
 - `system.abilities.Agility.value` _This attribute key points towards a character's Agility stat._
