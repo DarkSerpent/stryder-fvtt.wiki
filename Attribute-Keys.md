@@ -75,6 +75,15 @@ Give your character Climbing Expertise:
 
 ---
 
+## ❔ I have an ability that gives me a +1 bonus to [Talent Name Here]. How do I add that in the system?
+Simple! Create a new Item on your character's sheet based on what type of ability it is (**Skill**, **Class**, **Folk**, or **Technique**), then create an Active Effect.
+
+> As an example, if this ability increased your Finesse Talent by 1, you would target `system.attributes.talent.finesse.value`, set the Change Mode to **Add**, and set the value to 1.
+
+You can see the full list of Attribute Keys below.
+
+---
+
 ## List of Attribute Keys
 ### Main Stat Attributes
 * `system.abilities.Power.value`
