@@ -58,11 +58,17 @@ For most use cases, **`Add`** and **`Override`** are the primary modes you'll us
 ### Use `Add`
 When you want to increase (or decrease) a value dynamically.
 
-**Example:**
+**Example #1:**
 Add +2 to your character's Charm Talent:
 - **Attribute Key Path**: `system.attributes.talent.charm.value`
 - **Mode**: `Add`
 - **Value**: `2`
+
+**Example #2:**
+Remove -1 to your character's Magykal Potency DC:
+- **Attribute Key Path**: `system.attributes.magykal_potency.mod`
+- **Mode**: `Add`
+- **Value**: `-1`
 
 ### Use `Override`
 When you want to set a fixed value, regardless of what it was before.
