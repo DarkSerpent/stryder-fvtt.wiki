@@ -65,7 +65,7 @@ Add +2 to your character's Charm Talent:
 - **Value**: `2`
 
 **Example #2:**
-Remove -1 to your character's Magykal Potency DC:
+Subtract -1 to your character's Magykal Potency DC:
 - **Attribute Key Path**: `system.attributes.magykal_potency.mod`
 - **Mode**: `Add`
 - **Value**: `-1`
