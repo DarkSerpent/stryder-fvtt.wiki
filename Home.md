@@ -1,0 +1,3 @@
+Welcome to the Stryder game system for [Foundry Virtual Tabletop](https://foundryvtt.com/), created by Amarulence in collaboration with [Punk Magyk](https://bsky.app/profile/travelyrttrpg.bsky.social). In this wiki you will find detailed information on the specifics of the Stryder game system for players, game masters, and developers. You can find the pages listed in the pages navigation bar.
+
+If you are new to Foundry, we encourage you to start with [FVTT Knowledge Base](https://foundryvtt.com/kb/) and then return here to start learning the specifics about how Stryder Tabletop Roleplaying Game is implemented within FVTT.
