@@ -1,0 +1,127 @@
+# Using Attribute Keys in Foundry VTT
+
+This guide explains how to use **Attribute Keys** in Foundry Virtual Tabletop (Foundry VTT) to manipulate character stats and mechanics via **Active Effects**. We'll walk through the process of creating an Active Effect and explain what each **Change Mode** means, focusing primarily on `Add` and `Override` for practical use cases.
+
+---
+
+## 🔑 What Are Attribute Keys?
+
+Attribute Keys are paths that point to data on an actor or item in Foundry VTT. They are used in Active Effects to modify values such as HP, AC, abilities, saves, skills, and more.
+
+**Example attribute keys:**
+- `system.abilities.Agility.value` _This attribute key points towards a character's Agility stat._
+- `system.attributes.magykal_potency.mod` _This attribute key points towards a character's Magkyal Potency DC—making any changes to it will affect the final result._
+- `system.checks.Physical.mod` _This attribute key points towards a character's Physical Resistance._
+
+> 💡 We highly recommend installing the module [Data Inspector](https://foundryvtt.com/packages/data-inspector) to easily find these attribute keys without needing to reference this guide. Remember to set your Mode to "Source", and right-click the key to copy it to your clipboard.
+
+---
+
+## ✨ Creating an Active Effect
+
+1. **Open the Actor or Item** you wish to apply the effect to.
+2. Navigate to the **Effects** tab.
+3. Click **New Effect** underneath **Passive Effects**.
+4. Fill in the following fields:
+   - **Name**: Give your effect a descriptive name.
+   - **Icon**: (Optional) Set an icon to visually represent the effect.
+   - **Duration**: Set start/expiry conditions (e.g., 1 round, unlimited). Leave blank if you want the effect to last forever (useful for stat boosts and also setting a character's Expertises).
+5. Under the **Effects** section, click **+**.
+6. In each change, set:
+   - **Attribute Key Path**: The path to the value you want to modify.
+   - **Change Mode**: How the change affects the existing value.
+   - **Value**: The number or text that applies to the key.
+
+Repeat for each attribute you want to modify.
+
+---
+
+## 🔄 Change Modes Explained
+
+Change Modes determine *how* your value modifies the existing value at the given attribute key.
+
+| Mode       | Description                                                              |
+|------------|---------------------------------------------------------------------------|
+| `Add`      | Adds your value to the existing value.                                    |
+| `Multiply` | Multiplies the existing value by your value.                              |
+| `Custom`   | Used by some systems for special handling. Rarely used manually.          |
+| `Downgrade`| Applies your value **only if it’s lower** than the current one.           |
+| `Upgrade`  | Applies your value **only if it’s higher** than the current one.          |
+| `Override` | Replaces the current value with yours, regardless of what it was before.  |
+
+---
+
+## ✅ Recommended Modes for This Guide
+
+For most use cases, **`Add`** and **`Override`** are the primary modes you'll use.
+
+### Use `Add`
+When you want to increase (or decrease) a value dynamically.
+
+**Example:**
+Add +2 to your character's Charm Talent:
+- **Attribute Key Path**: `system.attributes.talent.charm.value`
+- **Mode**: `Add`
+- **Value**: `2`
+
+### Use `Override`
+When you want to set a fixed value, regardless of what it was before.
+
+**Example:**
+Give your character Climbing Expertise:
+- **Attribute Key Path**: `system.attributes.move.climbing.expertise`
+- **Mode**: `Override`
+- **Value**: `true`
+
+---
+
+## List of Attribute Keys
+### Main Stat Attributes
+* `system.abilities.Power.value`
+* `system.abilities.Agility.value`
+* `system.abilities.Grit.value`
+* `system.abilities.Arcana.value`
+* `system.abilities.Intuition.value`
+* `system.abilities.Will.value`
+### Main DCs
+* `system.attributes.physical_potency.mod`
+* `system.attributes.magykal_potency.mod`
+### Resistances
+* `system.checks.Physical.mod`
+* `system.checks.Magykal.mod`
+### Senses
+* `system.attributes.sense.sight.value`
+* `system.attributes.sense.hearing.value`
+* `system.attributes.sense.smell.value`
+* `system.attributes.sense.arcane.value`
+* `system.attributes.sense.touch.value`
+### Talents
+* `system.attributes.talent.endurance.value`
+* `system.attributes.talent.nimbleness.value`
+* `system.attributes.talent.finesse.value`
+* `system.attributes.talent.strength.value`
+* `system.attributes.talent.stealth.value`
+* `system.attributes.talent.survival.value`
+* `system.attributes.talent.charm.value`
+* `system.attributes.talent.wit.value`
+* `system.attributes.talent.wisdom.value`
+* `system.attributes.talent.deceit.value`
+* `system.attributes.talent.diplomacy.value`
+* `system.attributes.talent.glamor.value`
+* `system.attributes.talent.intimacy.value`
+* `system.attributes.talent.threat.value`
+### Expertises
+_Set these to `true` or `false` using **Override**._
+* `system.attributes.move.running.expertise`
+* `system.attributes.move.climbing.expertise`
+* `system.attributes.move.crawling.expertise`
+* `system.attributes.move.marching.expertise`
+* `system.attributes.move.swimming.expertise`
+### Custom Resources
+_The system comes built with two custom Resource gauges, **Resource 1** and **Resource 2**, which only exist as data and not visually on the sheet. These can be used to track resource gauges like **Charges**, **Flow**, and **Ward**._
+* `system.resource1.max`
+* `system.resource1.min`
+* `system.resource1.value`
+* `system.resource2.max`
+* `system.resource2.min`
+* `system.resource2.value`
