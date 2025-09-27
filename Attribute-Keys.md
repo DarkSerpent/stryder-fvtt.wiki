@@ -9,8 +9,8 @@ This guide explains how to use **Attribute Keys** in Foundry Virtual Tabletop (F
 Attribute Keys are paths that point to data on an actor or item in Foundry VTT. They are used in Active Effects to modify values such as HP, MP, senses, talents, resistances, DCs, and more.
 
 **Example attribute keys:**
-- `system.abilities.Agility.value` _This attribute key points towards a character's Agility stat._
-- `system.attributes.magykal_potency.mod` _This attribute key points towards a character's Magkyal Potency DC—making any changes to it will affect the final result._
+- `system.abilities.Reflex.value` _This attribute key points towards a character's Reflex stat (formerly Agility)._
+- `system.attributes.magykal_potency.mod` _This attribute key points towards a character's Magykal Potency DC—making any changes to it will affect the final result._
 - `system.checks.Physical.mod` _This attribute key points towards a character's Physical Resistance._
 
 > 💡 We highly recommend installing the module [Data Inspector](https://foundryvtt.com/packages/data-inspector) to easily find these attribute keys without needing to reference this guide. Remember to set your Mode to "Source", and right-click the key to copy it to your clipboard.
@@ -70,6 +70,18 @@ Subtract -1 to your character's Magykal Potency DC:
 - **Mode**: `Add`
 - **Value**: `-1`
 
+**Example #3:**
+Increase your character's maximum Health by 5:
+- **Attribute Key Path**: `system.health.max.mod`
+- **Mode**: `Add`
+- **Value**: `5`
+
+**Example #4:**
+Set your character's Initiative bonus to 3:
+- **Attribute Key Path**: `system.initiative.bonus`
+- **Mode**: `Override`
+- **Value**: `3`
+
 ### Use `Override`
 When you want to set a fixed value, regardless of what it was before.
 
@@ -91,47 +103,126 @@ You can see the full list of Attribute Keys below.
 ---
 
 ## List of Attribute Keys
-### Main Stat Attributes
-* `system.abilities.Power.value`
-* `system.abilities.Agility.value`
+
+### Core Resources (Base Template - All Actor Types)
+* `system.health.value`
+* `system.health.min`
+* `system.health.max.value`
+* `system.health.max.mod`
+* `system.mana.value`
+* `system.mana.min`
+* `system.mana.max.value`
+* `system.mana.max.mod`
+* `system.stamina.value`
+* `system.stamina.min`
+* `system.stamina.max.value`
+* `system.stamina.max.mod`
+
+### Initiative & Defense
+* `system.initiative.bonus`
+* `system.dodge.bonus`
+* `system.evade.bonus`
+
+### Resistances & Reduction
+* `system.physical_reduction`
+* `system.magykal_reduction`
+* `system.checks.Physical.mod`
+* `system.checks.Magykal.mod`
+
+### Character Abilities (Character/Lordling Types)
+* `system.abilities.Soul.value`
+* `system.abilities.Reflex.value`
 * `system.abilities.Grit.value`
 * `system.abilities.Arcana.value`
 * `system.abilities.Intuition.value`
 * `system.abilities.Will.value`
+
+### Monster Abilities (Monster Type)
+* `system.abilities.Might.value`
+* `system.abilities.Movement.value`
+* `system.abilities.Defense.value`
+
+### Lordling Abilities (Lordling Type)
+* `system.abilities.Spirit.value`
+* `system.abilities.Reflex.value`
+* `system.abilities.Grit.value`
+* `system.abilities.Will.value`
+
+### Character-Specific Attributes
+* `system.attributes.mastery`
+* `system.attributes.creature_size`
+* `system.attributes.weight_class`
+* `system.attributes.level.value`
+* `system.grail`
+* `system.guild_tokens`
+* `system.class.name`
+* `system.class.base_hp`
+* `system.class.hp_per_level`
+* `system.folk.name`
+
 ### Main DCs
-* `system.attributes.physical_potency.mod`
-* `system.attributes.magykal_potency.mod`
-### Resistances
-* `system.checks.Physical.mod`
-* `system.checks.Magykal.mod`
-### Senses
-* `system.attributes.sense.sight.value`
-* `system.attributes.sense.hearing.value`
-* `system.attributes.sense.smell.value`
-* `system.attributes.sense.arcane.value`
-* `system.attributes.sense.touch.value`
-### Talents
-* `system.attributes.talent.endurance.value`
-* `system.attributes.talent.nimbleness.value`
-* `system.attributes.talent.finesse.value`
-* `system.attributes.talent.strength.value`
-* `system.attributes.talent.stealth.value`
-* `system.attributes.talent.survival.value`
-* `system.attributes.talent.charm.value`
-* `system.attributes.talent.wit.value`
-* `system.attributes.talent.wisdom.value`
-* `system.attributes.talent.deceit.value`
-* `system.attributes.talent.diplomacy.value`
-* `system.attributes.talent.glamor.value`
-* `system.attributes.talent.intimacy.value`
-* `system.attributes.talent.threat.value`
-### Expertises
+* `system.attributes.physical_potency.mod` _(Character/Lordling)_
+* `system.attributes.physical_potency.value` _(Monster)_
+* `system.attributes.magykal_potency.mod` _(Character/Lordling)_
+* `system.attributes.magykal_potency.value` _(Monster)_
+
+### Monster-Specific Attributes
+* `system.attributes.physical_resistance.base`
+* `system.attributes.magykal_resistance.base`
+* `system.attributes.rank.value`
+* `system.attributes.armor.value`
+* `system.attributes.armor.min`
+* `system.attributes.armor.max`
+
+### Lordling-Specific Attributes
+* `system.linkedCharacterId`
+* `system.tactics.value`
+* `system.tactics.min`
+* `system.tactics.max`
+
+### Movement & Expertises
+* `system.attributes.move.running.value`
+
 _Set these to `true` or `false` using **Override**._
 * `system.attributes.move.running.expertise`
 * `system.attributes.move.climbing.expertise`
 * `system.attributes.move.crawling.expertise`
 * `system.attributes.move.marching.expertise`
 * `system.attributes.move.swimming.expertise`
+
+### Senses
+* `system.attributes.sense.sight.value`
+* `system.attributes.sense.hearing.value`
+* `system.attributes.sense.smell.value`
+* `system.attributes.sense.arcane.value`
+* `system.attributes.sense.touch.value`
+
+### Talents
+* `system.attributes.talent.endurance.value`
+* `system.attributes.talent.nimbleness.value`
+* `system.attributes.talent.finesse.value`
+* `system.attributes.talent.strength.value`
+* `system.attributes.talent.survival.value`
+* `system.attributes.talent.charm.value`
+* `system.attributes.talent.wit.value`
+* `system.attributes.talent.wisdom.value`
+* `system.attributes.talent.deceit.value`
+* `system.attributes.talent.diplomacy.value`
+* `system.attributes.talent.intimacy.value`
+* `system.attributes.talent.aggression.value`
+
+### Life Skills (Character Type Only)
+* `system.life.cooking.value`
+* `system.life.elixirbrewing.value`
+* `system.life.fishing.value`
+* `system.life.hunting.value`
+* `system.life.performing.value`
+* `system.life.scavenging.value`
+* `system.life.cursebreaking.value`
+* `system.life.coercing.value`
+* `system.life.dueling.value`
+* `system.life.taming.value`
+
 ### Custom Resources
 _The system comes built with two custom Resource gauges, **Resource 1** and **Resource 2**, which only exist as data and not visually on the sheet. These can be used to track resource gauges like **Charges**, **Flow**, and **Ward**._
 * `system.resource1.max`
@@ -140,3 +231,7 @@ _The system comes built with two custom Resource gauges, **Resource 1** and **Re
 * `system.resource2.max`
 * `system.resource2.min`
 * `system.resource2.value`
+
+### Other Attributes
+* `system.elixir_sickness.value`
+* `system.biography`
