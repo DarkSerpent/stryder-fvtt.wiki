@@ -232,6 +232,9 @@ _The system comes built with two custom Resource gauges, **Resource 1** and **Re
 * `system.resource2.min`
 * `system.resource2.value`
 
+### Automated Abilities
+* `system.booleans.aura.BodyofInfluence` _Enable this to generate an Aura for "Bodies of Influence"._
+
 ### Other Attributes
 * `system.elixir_sickness.value`
 * `system.biography`
